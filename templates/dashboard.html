@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>Welcome back, {{ current_user.display_name }}!</h2>
+
+    <div>
+        <h3>Your Profile Picture:</h3>
+        {% if current_user.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' + current_user.image_filename) }}" 
+                 alt="Profile Picture" width="150" height="150" style="border-radius: 50%;">
+        {% else %}
+            <p>No profile picture uploaded yet.</p>
+        {% endif %}
+    </div>
+
+    <br>
+    <a href="{{ url_for('profile') }}">Edit Profile</a>
+</body>
+</html>
